@@ -9,6 +9,13 @@
       <stop offset="0.55" stop-color="#e5a93c"/>
       <stop offset="1" stop-color="#b5711d"/>
     </linearGradient>
+    <linearGradient id="wowGold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff8cc"/>
+      <stop offset="0.28" stop-color="#ffd559"/>
+      <stop offset="0.54" stop-color="#e59d24"/>
+      <stop offset="0.78" stop-color="#b86512"/>
+      <stop offset="1" stop-color="#7a3b08"/>
+    </linearGradient>
     <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#d49b4b"/>
       <stop offset="1" stop-color="#7c4e24"/>
@@ -18,7 +25,7 @@
   <rect x="18" y="18" width="476" height="476" rx="78" fill="none" stroke="url(#rim)" stroke-width="8"/>
 
   <!-- Tavern tankard centered in upper two-thirds -->
-  <g transform="translate(0, -14)">
+  <g transform="translate(0, -18)">
     <path d="M306 160h42a40 40 0 0 1 0 80h-42" fill="none" stroke="url(#gold)" stroke-width="22" stroke-linecap="round"/>
     <path d="M162 132h152l-15 162a22 22 0 0 1-22 20h-78a22 22 0 0 1-22-20z" fill="url(#gold)"/>
     <path d="M156 132c0-26 22-43 48-43 11-17 40-20 55-5 22-6 57 5 57 48z" fill="#fff6dc"/>
@@ -27,9 +34,24 @@
   </g>
 
   <!-- Subtle divider bar -->
-  <rect x="128" y="324" width="256" height="5" rx="2.5" fill="#8a5a2b" opacity="0.85"/>
+  <rect x="112" y="314" width="288" height="5" rx="2.5" fill="#8a5a2b" opacity="0.85"/>
 
-  <!-- Bold WoW emblem fitting cleanly inside the frame -->
-  <text x="256" y="424" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="108" letter-spacing="4" fill="#120c08" transform="translate(0, 4)">WoW</text>
-  <text x="256" y="424" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="108" letter-spacing="4" fill="url(#gold)" stroke="#5c3614" stroke-width="2.5" paint-order="stroke">WoW</text>
+  <!-- Deep drop shadow -->
+  <g transform="translate(0, 6)" opacity="0.85">
+    <path d="M 78.0 332.0 L 104.0 338.0 L 128.0 336.0 L 123.0 349.0 L 115.0 353.0 L 131.0 412.0 L 150.0 354.0 L 169.0 412.0 L 185.0 353.0 L 177.0 349.0 L 172.0 336.0 L 196.0 338.0 L 222.0 332.0 L 212.0 348.0 L 204.0 355.0 L 179.0 446.0 L 172.0 446.0 L 150.0 386.0 L 128.0 446.0 L 121.0 446.0 L 96.0 355.0 L 88.0 348.0 Z" fill="#0c0704"/>
+    <path d="M 256 353 C 279 356 294 373 294 396 C 294 419 279 436 256 439 C 233 436 218 419 218 396 C 218 373 233 356 256 353 Z M 256 369 C 243 372 237 382 237 396 C 237 410 243 420 256 423 C 269 420 275 410 275 396 C 275 382 269 372 256 369 Z" fill="#0c0704" fill-rule="evenodd"/>
+    <path d="M 290.0 332.0 L 316.0 338.0 L 340.0 336.0 L 335.0 349.0 L 327.0 353.0 L 343.0 412.0 L 362.0 354.0 L 381.0 412.0 L 397.0 353.0 L 389.0 349.0 L 384.0 336.0 L 408.0 338.0 L 434.0 332.0 L 424.0 348.0 L 416.0 355.0 L 391.0 446.0 L 384.0 446.0 L 362.0 386.0 L 340.0 446.0 L 333.0 446.0 L 308.0 355.0 L 300.0 348.0 Z" fill="#0c0704"/>
+  </g>
+  <!-- Heavy dark bronze/iron outer outline -->
+  <g fill="#231206" stroke="#231206" stroke-width="10" stroke-linejoin="miter">
+    <path d="M 78.0 332.0 L 104.0 338.0 L 128.0 336.0 L 123.0 349.0 L 115.0 353.0 L 131.0 412.0 L 150.0 354.0 L 169.0 412.0 L 185.0 353.0 L 177.0 349.0 L 172.0 336.0 L 196.0 338.0 L 222.0 332.0 L 212.0 348.0 L 204.0 355.0 L 179.0 446.0 L 172.0 446.0 L 150.0 386.0 L 128.0 446.0 L 121.0 446.0 L 96.0 355.0 L 88.0 348.0 Z"/>
+    <path d="M 256 353 C 279 356 294 373 294 396 C 294 419 279 436 256 439 C 233 436 218 419 218 396 C 218 373 233 356 256 353 Z M 256 369 C 243 372 237 382 237 396 C 237 410 243 420 256 423 C 269 420 275 410 275 396 C 275 382 269 372 256 369 Z" fill-rule="evenodd"/>
+    <path d="M 290.0 332.0 L 316.0 338.0 L 340.0 336.0 L 335.0 349.0 L 327.0 353.0 L 343.0 412.0 L 362.0 354.0 L 381.0 412.0 L 397.0 353.0 L 389.0 349.0 L 384.0 336.0 L 408.0 338.0 L 434.0 332.0 L 424.0 348.0 L 416.0 355.0 L 391.0 446.0 L 384.0 446.0 L 362.0 386.0 L 340.0 446.0 L 333.0 446.0 L 308.0 355.0 L 300.0 348.0 Z"/>
+  </g>
+  <!-- Chiseled metallic gold fill -->
+  <g>
+    <path d="M 78.0 332.0 L 104.0 338.0 L 128.0 336.0 L 123.0 349.0 L 115.0 353.0 L 131.0 412.0 L 150.0 354.0 L 169.0 412.0 L 185.0 353.0 L 177.0 349.0 L 172.0 336.0 L 196.0 338.0 L 222.0 332.0 L 212.0 348.0 L 204.0 355.0 L 179.0 446.0 L 172.0 446.0 L 150.0 386.0 L 128.0 446.0 L 121.0 446.0 L 96.0 355.0 L 88.0 348.0 Z" fill="url(#wowGold)"/>
+    <path d="M 256 353 C 279 356 294 373 294 396 C 294 419 279 436 256 439 C 233 436 218 419 218 396 C 218 373 233 356 256 353 Z M 256 369 C 243 372 237 382 237 396 C 237 410 243 420 256 423 C 269 420 275 410 275 396 C 275 382 269 372 256 369 Z" fill="url(#wowGold)" fill-rule="evenodd"/>
+    <path d="M 290.0 332.0 L 316.0 338.0 L 340.0 336.0 L 335.0 349.0 L 327.0 353.0 L 343.0 412.0 L 362.0 354.0 L 381.0 412.0 L 397.0 353.0 L 389.0 349.0 L 384.0 336.0 L 408.0 338.0 L 434.0 332.0 L 424.0 348.0 L 416.0 355.0 L 391.0 446.0 L 384.0 446.0 L 362.0 386.0 L 340.0 446.0 L 333.0 446.0 L 308.0 355.0 L 300.0 348.0 Z" fill="url(#wowGold)"/>
+  </g>
 </svg>
