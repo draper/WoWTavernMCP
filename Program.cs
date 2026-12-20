@@ -1,9 +1,22 @@
 using System.Runtime.InteropServices;
+using Microsoft.AspNetCore.HttpOverrides;
 using WoWTavernMCP.Components;
 using WoWTavernMCP.Mcp;
 using WoWTavernMCP.Services;
 
 var builder = WebApplication.CreateBuilder(args);
+
+// Hosted environments inject PORT and expect the process to bind on all interfaces.
+var port = Environment.GetEnvironmentVariable("PORT");
+if (!string.IsNullOrWhiteSpace(port))
+    builder.WebHost.UseUrls($"http://0.0.0.0:{port}");
+
+builder.Services.Configure<ForwardedHeadersOptions>(options =>
+{
+    options.ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto;
+    options.KnownIPNetworks.Clear();
+    options.KnownProxies.Clear();
+});
 
 builder.Services.AddRazorComponents().AddInteractiveServerComponents();
 builder.Services
@@ -17,6 +30,8 @@ builder.Services
 builder.Services.AddSingleton<McpHandler>();
 
 var app = builder.Build();
+
+app.UseForwardedHeaders();
 
 if (!app.Environment.IsDevelopment())
 {
