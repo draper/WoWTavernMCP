@@ -31,7 +31,7 @@ python3 -m http.server 8080
 
 ## Project layout
 
-- `WoWTavernWasm.csproj` - Blazor WebAssembly project (`net10.0`)
+- `WoWTavernMCP.csproj` - Blazor WebAssembly project (`net10.0`)
 - `Program.cs` - host setup
 - `Pages/Home.razor` - home page
 - `wwwroot/` - `index.html` and styles
