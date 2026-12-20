@@ -85,3 +85,8 @@ All tools are read-only. Only `https://forevertavern.net` is contacted, at most 
 - `Mcp/McpHandler.cs` - JSON-RPC 2.0 handling and tool dispatch
 - `Components/` - Blazor status page and tool tester
 - `Dockerfile` - multi-stage image that publishes and runs the app on .NET 10
+
+## Contact
+
+Built by **Ed Draper**. Interested in custom WoW Forever data tooling, MCP servers, or .NET integrations? Reach out via [github.com/draper](https://github.com/draper) or open an issue on this repository.
+
