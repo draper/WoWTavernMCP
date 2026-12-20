@@ -1,23 +1,37 @@
-# .NET on Grok Apps — Smoke Test
+# WoWTavernMCP
 
-Minimal ASP.NET Core app used to check whether this environment can build and run server-side C#, and whether Grok Apps can host a live .NET runtime.
+A minimal Blazor WebAssembly (.NET 10) app. The C# code is compiled to WebAssembly and runs entirely in the browser, so the published output is plain static files that any static host can serve. No server-side .NET runtime is needed.
 
-## Endpoints
+The home page shows the live .NET runtime version, OS and architecture, the current UTC time, and a button that updates a counter and the timestamp to show C# executing client-side.
 
-- `GET /` — HTML status page rendered by C# with runtime, OS, and the current UTC timestamp
-- `GET /api/health` — JSON `{ "ok": true, "runtime": "<FrameworkDescription>", "utc": "<iso>" }`
+## Requirements
+
+- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0)
 
 ## Run locally
 
-Requires the [.NET 10 SDK](https://dotnet.microsoft.com/download).
-
 ```bash
-dotnet run --urls http://127.0.0.1:5080
+dotnet run
 ```
 
-Then open:
+Then open the URL printed in the console (for example `http://localhost:5247`).
 
-- http://127.0.0.1:5080/
-- http://127.0.0.1:5080/api/health
+## Publish static files
 
-If the host sets `PORT`, the app binds to `http://0.0.0.0:$PORT`.
+```bash
+dotnet publish -c Release -o publish
+```
+
+The static site is in `publish/wwwroot`. Serve that folder with any static file server, for example:
+
+```bash
+cd publish/wwwroot
+python3 -m http.server 8080
+```
+
+## Project layout
+
+- `WoWTavernWasm.csproj` - Blazor WebAssembly project (`net10.0`)
+- `Program.cs` - host setup
+- `Pages/Home.razor` - home page
+- `wwwroot/` - `index.html` and styles
