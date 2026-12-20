@@ -12,6 +12,17 @@ dotnet run
 
 The console prints `Now listening on: http://localhost:5247`. `dotnet run` uses the Development environment, which is what serves the Blazor script from an unpublished build. To run in Production, publish first: `dotnet publish -c Release -o publish` and then `dotnet publish/WoWTavernMCP.dll`.
 
+If the `PORT` environment variable is set, the process listens on `http://0.0.0.0:$PORT` instead of the launch profile URL.
+
+## Docker
+
+```bash
+docker build -t wowtavernmcp .
+docker run --rm -p 8080:8080 wowtavernmcp
+```
+
+The container listens on port 8080 by default, or on `PORT` when that variable is set.
+
 | URL | Purpose |
 | --- | --- |
 | `http://localhost:5247/` | Status page and tool tester |
@@ -73,3 +84,4 @@ All tools are read-only. Only `https://forevertavern.net` is contacted, at most 
 - `Mcp/McpToolRegistry.cs` - the tool definitions and JSON schemas
 - `Mcp/McpHandler.cs` - JSON-RPC 2.0 handling and tool dispatch
 - `Components/` - Blazor status page and tool tester
+- `Dockerfile` - multi-stage image that publishes and runs the app on .NET 10
