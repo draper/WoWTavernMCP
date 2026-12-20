@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "wow-forever-tavern": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "wow-forever-tavern-mcp"
+      ]
+    }
+  }
+}

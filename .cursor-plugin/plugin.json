@@ -1,0 +1,14 @@
+{
+  "name": "wow-forever-tavern",
+  "displayName": "WoW Forever Tavern",
+  "version": "0.1.0",
+  "description": "Read-only World of Warcraft: Forever database tools and skill backed by ForeverTavern (forevertavern.net).",
+  "author": {
+    "name": "Ed Draper"
+  },
+  "repository": "https://github.com/draper/wow-forever-tavern-mcp",
+  "license": "MIT",
+  "logo": "assets/logo.svg",
+  "skills": "./skills",
+  "mcpServers": "./mcp.json"
+}
