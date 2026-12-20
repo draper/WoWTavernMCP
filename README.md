@@ -51,7 +51,7 @@ node server.mjs
 The server speaks MCP over stdio, so point an MCP client at it:
 
 ```json
-{ "command": "node", "args": ["/path/to/wow-forever-tavern-mcp/server.mjs"] }
+{ "command": "node", "args": ["/path/to/WoWTavernMCP/server.mjs"] }
 ```
 
 Once `wow-forever-tavern-mcp` is published to npm, `npx -y wow-forever-tavern-mcp` works out of the box, and that is what `mcp.json` uses.

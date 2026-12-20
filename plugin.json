@@ -6,7 +6,7 @@
   "author": {
     "name": "Ed Draper"
   },
-  "repository": "https://github.com/draper/wow-forever-tavern-mcp",
+  "repository": "https://github.com/draper/WoWTavernMCP",
   "license": "MIT",
   "logo": "assets/logo.svg",
   "skills": "./skills",
