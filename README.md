@@ -73,3 +73,7 @@ All tools are read-only. Only `https://forevertavern.net` is contacted, at most 
 - `Mcp/McpToolRegistry.cs` - the tool definitions and JSON schemas
 - `Mcp/McpHandler.cs` - JSON-RPC 2.0 handling and tool dispatch
 - `Components/` - Blazor status page and tool tester
+
+## Contact
+
+Built by **Ed Draper**. Interested in custom WoW Forever data tooling, MCP servers, or .NET integrations? Reach out via [github.com/draper](https://github.com/draper) or open an issue on this repository.
