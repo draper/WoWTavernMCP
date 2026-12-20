@@ -1,11 +1,52 @@
-using Microsoft.AspNetCore.Components.Web;
-using Microsoft.AspNetCore.Components.WebAssembly.Hosting;
-using WoWTavernMCP;
+using System.Runtime.InteropServices;
+using WoWTavernMCP.Components;
+using WoWTavernMCP.Mcp;
+using WoWTavernMCP.Services;
 
-var builder = WebAssemblyHostBuilder.CreateDefault(args);
-builder.RootComponents.Add<App>("#app");
-builder.RootComponents.Add<HeadOutlet>("head::after");
+var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddScoped(sp => new HttpClient { BaseAddress = new Uri(builder.HostEnvironment.BaseAddress) });
+builder.Services.AddRazorComponents().AddInteractiveServerComponents();
+builder.Services
+    .AddHttpClient<ForeverTavernClient>(http =>
+    {
+        http.BaseAddress = new Uri(ForeverTavernClient.Origin);
+        http.Timeout = ForeverTavernClient.RequestTimeout;
+        http.DefaultRequestHeaders.UserAgent.ParseAdd(ForeverTavernClient.UserAgent);
+    })
+    .ConfigurePrimaryHttpMessageHandler(() => new SocketsHttpHandler { AllowAutoRedirect = false });
+builder.Services.AddSingleton<McpHandler>();
 
-await builder.Build().RunAsync();
+var app = builder.Build();
+
+if (!app.Environment.IsDevelopment())
+{
+    app.UseExceptionHandler("/Error", createScopeForErrors: true);
+}
+
+app.UseAntiforgery();
+app.MapStaticAssets();
+
+app.MapGet("/api/health", () => Results.Json(new
+{
+    status = "ok",
+    server = McpHandler.ServerName,
+    version = McpHandler.ServerVersion,
+    runtime = RuntimeInformation.FrameworkDescription,
+    tools = McpToolRegistry.Tools.Count,
+}));
+
+app.MapPost("/mcp", async (HttpContext http, McpHandler mcp) =>
+{
+    using var reader = new StreamReader(http.Request.Body);
+    var reply = await mcp.HandleAsync(await reader.ReadToEndAsync(), http.RequestAborted);
+    return reply is null
+        ? Results.StatusCode(StatusCodes.Status202Accepted)
+        : Results.Text(reply, "application/json");
+});
+
+app.MapMethods("/mcp", ["GET", "DELETE"], () =>
+    Results.StatusCode(StatusCodes.Status405MethodNotAllowed));
+
+app.MapRazorComponents<App>().AddInteractiveServerRenderMode();
+
+app.Run();

@@ -1,0 +1,93 @@
+@page "/"
+@using System.Runtime.InteropServices
+@using System.Text.Json
+@using System.Text.Json.Nodes
+@inject McpHandler Mcp
+
+<PageTitle>WoWTavernMCP</PageTitle>
+
+<h1>WoWTavernMCP</h1>
+<p class="lead">A read-only MCP server for the WoW Forever database at forevertavern.net.</p>
+
+<section class="cards">
+    <div class="card"><span class="label">Server status</span><span class="value ok">Running</span></div>
+    <div class="card"><span class="label">.NET runtime</span><span class="value">@RuntimeInformation.FrameworkDescription</span></div>
+    <div class="card"><span class="label">MCP endpoint</span><span class="value"><code>POST /mcp</code></span></div>
+    <div class="card"><span class="label">Tools</span><span class="value">@McpToolRegistry.Tools.Count</span></div>
+</section>
+
+<h2>Try a tool</h2>
+<section class="tester">
+    <label>
+        Tool
+        <select @bind="selectedName" @bind:after="OnToolChanged">
+            @foreach (var tool in McpToolRegistry.Tools)
+            {
+                <option value="@tool.Name">@tool.Name</option>
+            }
+        </select>
+    </label>
+    <label>
+        Arguments (JSON)
+        <textarea rows="4" @bind="argumentsJson" spellcheck="false"></textarea>
+    </label>
+    <button @onclick="RunAsync" disabled="@running">@(running ? "Running..." : "Run Tool")</button>
+
+    @if (output is not null)
+    {
+        <pre class="output @(failed ? "error" : "")">@output</pre>
+    }
+</section>
+
+<h2>Tools</h2>
+<table>
+    <thead><tr><th>Name</th><th>Description</th></tr></thead>
+    <tbody>
+        @foreach (var tool in McpToolRegistry.Tools)
+        {
+            <tr><td><code>@tool.Name</code></td><td>@tool.Description</td></tr>
+        }
+    </tbody>
+</table>
+
+@code {
+    const int MaxShownChars = 20_000;
+
+    string selectedName = McpToolRegistry.Tools[0].Name;
+    string argumentsJson = McpToolRegistry.Tools[0].ExampleArguments;
+    string? output;
+    bool failed;
+    bool running;
+
+    void OnToolChanged()
+    {
+        argumentsJson = McpToolRegistry.Find(selectedName)?.ExampleArguments ?? "{}";
+        output = null;
+    }
+
+    async Task RunAsync()
+    {
+        running = true;
+        failed = false;
+        output = null;
+        try
+        {
+            var arguments = JsonNode.Parse(argumentsJson) as JsonObject
+                ?? throw new InvalidParamsException("Arguments must be a JSON object.");
+            var result = await Mcp.CallToolAsync(selectedName, arguments, CancellationToken.None);
+            failed = result["isError"]?.GetValue<bool>() ?? false;
+            output = result["content"]?[0]?["text"]?.GetValue<string>() ?? "";
+            if (output.Length > MaxShownChars)
+                output = output[..MaxShownChars] + $"\n\n[Showing the first {MaxShownChars} characters.]";
+        }
+        catch (Exception ex) when (ex is JsonException or InvalidParamsException)
+        {
+            failed = true;
+            output = ex.Message;
+        }
+        finally
+        {
+            running = false;
+        }
+    }
+}
